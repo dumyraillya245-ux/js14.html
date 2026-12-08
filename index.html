@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота</title>
+</head>
+<body>
+
+    <h2>Завдання 1. Кола різних кольорів</h2>
+    <canvas id="canvas1" width="500" height="300" style="border:1px solid black;"></canvas>
+
+    <h2>Завдання 2. Анімація руху зображення</h2>
+    <canvas id="canvas2" width="500" height="200" style="border:1px solid black;"></canvas>
+
+    <script>
+
+    //const canvas1 = document.getElementById("canvas1");
+const ctx1 = canvas1.getContext("2d");
+
+const colors = ["red", "blue", "green", "yellow", "purple", "orange", "pink", "brown"];
+
+for (let i = 0; i < 8; i++) {
+    let x = Math.random() * 450;
+    let y = Math.random() * 250;
+    let radius = 10 + Math.random() * 30;
+
+    ctx1.beginPath();
+    ctx1.arc(x, y, radius, 0, Math.PI * 2);
+    ctx1.fillStyle = colors[i];
+    ctx1.fill();
+    ctx1.stroke();
+}
+//const canvas2 = document.getElementById("canvas2");
+const ctx2 = canvas2.getContext("2d");
+
+let x = 20;
+let y = 100;
+
+function draw() {
+    ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+
+    ctx2.beginPath();
+    ctx2.arc(x, y, 20, 0, Math.PI * 2);
+    ctx2.fillStyle = "blue";
+    ctx2.fill();
+
+    x += 2;
+
+    if (x > canvas2.width + 20) {
+        x = -20;
+    }
+}
+setInterval(draw, 20);
+</script>
+</body>
+</html>
